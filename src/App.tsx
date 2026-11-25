@@ -4,7 +4,7 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import Layout from "./Layout";
 
 const Home = lazy(() => import("./Home"));
-const Reviy = lazy(() => import("./Reviy"));
+const Reviy = lazy(() => import("./Components/Figma/Info"));
 
 const router = createBrowserRouter([
   {
