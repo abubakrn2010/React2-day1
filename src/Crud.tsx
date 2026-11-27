@@ -72,9 +72,9 @@ const Crud = ({ data, imgapi, del, hendleopenedit }: CrudProps) => {
          Delete
        </Button>
 
-       <Link to="/revi">
-       <button onClick={()=>inf(el)}>Info</button>
-     </Link>
+       <Link to={`/revi/${el.id}`}>
+  <Button className="bg-blue-600 hover:bg-blue-700">Info</Button>
+</Link>
 
      </div>
            </td>
