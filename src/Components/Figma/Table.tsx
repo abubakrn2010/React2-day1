@@ -34,13 +34,13 @@ const App = () => {
   const [modaledit, setmodaledit] = useState(false);
   const [elem, setelem] = useState({ id: 0, name: "", age: 0, job: "", country: "", status: false });
 
-  const AddSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const AddSubmit = (e) => {
     e.preventDefault();
 
     let obj = {
       id: Date.now(),
       name: e.currentTarget.name.value,
-      age: Number(e.currentTarget.age.value),
+      age: e.currentTarget.age.value,
       job: e.currentTarget.job.value,
       country: e.currentTarget.country.value,
       status: false
@@ -51,13 +51,13 @@ const App = () => {
     e.currentTarget.reset();
   };
 
-  const EditSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const EditSubmit = (e) => {
     e.preventDefault();
 
     let obj = {
       id: elem.id,
       name: e.currentTarget.name.value,
-      age: Number(e.currentTarget.age.value),
+      age: e.currentTarget.age.value,
       job: e.currentTarget.job.value,
       country: e.currentTarget.country.value,
       status: elem.status
@@ -92,7 +92,7 @@ const App = () => {
 
         <Modal open={modaledit}>
           <h2 className="mb-5 text-xl font-bold">Edit User</h2>
-          <form key={elem.id} onSubmit={EditSubmit} className="grid gap-4">
+          <form  onSubmit={EditSubmit} className="grid gap-4">
             <input defaultValue={elem.name} name="name" className="w-full rounded-lg border px-4 py-3" type="text" placeholder="Name" required />
             <input defaultValue={elem.age} name="age" className="w-full rounded-lg border px-4 py-3" type="number" placeholder="Age" required />
             <input defaultValue={elem.job} name="job" className="w-full rounded-lg border px-4 py-3" type="text" placeholder="Job" required />
