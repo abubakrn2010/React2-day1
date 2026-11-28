@@ -19,14 +19,6 @@ const Layout = () => {
                 Full-Crud
               </Link>
 
-              <Link to="/revi" className="hover:text-[#87936a]">
-                Info-About user
-              </Link>
-
-            <Link to='UserRev'>
-            All about useREV
-            </Link>
-
             </nav>
 
             <Link

@@ -3,9 +3,6 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import Layout from "./Layout";
 
 const Home = lazy(() => import("./Home"));
-const Reviy = lazy(() => import("./Components/Figma/Info"));
-const Info = lazy(() => import("./Components/Figma/Info"));
-const UserRev = lazy(() => import("./Components/Figma/UserRev"));
 
 const router = createBrowserRouter([
   {
@@ -15,18 +12,6 @@ const router = createBrowserRouter([
       {
         index: true,
         element: <Home />,
-      },
-      {
-        path: "revi",
-        element: <Reviy />,
-      },
-      {
-        path: "revi/:id",
-        element: <Info />,
-      },
-      {
-        path: "UserRev",
-        element: <UserRev />,
       },
     ],
   },
