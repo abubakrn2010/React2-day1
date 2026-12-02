@@ -66,7 +66,7 @@ const Home = () => {
   }, [])
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
+    <div className="min-h-screen p-6">
       <div className="mx-auto max-w-6xl">
 
         <h1 className="mb-6 text-3xl font-bold text-gray-800">Products</h1>
