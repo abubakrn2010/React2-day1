@@ -1,10 +1,12 @@
+
+import { lazy, Suspense } from 'react'
 import { createBrowserRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import Home from './Home'
 import Layout from './Layout'
-import Info from './Info'
-import Login from './Login'
-import Auth from './Auth'
+
+const Home = lazy(() => import('./Home'))
+const Login = lazy(() => import('./Login'))
+const About = lazy(() => import('./About'))
 
 const App = () => {
   const router = createBrowserRouter([
@@ -21,12 +23,8 @@ const App = () => {
           element: <Login />
         },
         {
-          path: 'Info/:id?',
-          element: (
-            <Auth>
-              <Info />
-            </Auth>
-          )
+          path: 'About',
+          element: <About />
         }
       ]
     },
@@ -36,7 +34,11 @@ const App = () => {
     }
   ])
 
-  return <RouterProvider router={router} />
+  return (
+    <Suspense fallback={<h1 className="mt-72 text-center text-3xl">Loading Page...</h1>}>
+      <RouterProvider router={router} />
+    </Suspense>
+  )
 }
 
 export default App

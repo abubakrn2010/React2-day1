@@ -1,21 +1,13 @@
-import  { useEffect } from 'react'
-import { useNavigate } from 'react-router'
+import { Navigate, Outlet } from "react-router"
 
-const Auth = ({children}:any) => {
-const token = localStorage.getItem("access_token")
-const navigate = useNavigate()
-    useEffect(()=>{
+const Auth = () => {
+  const token = localStorage.getItem("access_token")
 
-if(!token){
-navigate('/login')
-}
+  if (!token) {
+    return <Navigate to="/login" replace />
+  }
 
-    },[navigate])
-  return (
- <>
-   {children}
- </>
-  )
+  return <Outlet />
 }
 
 export default Auth
