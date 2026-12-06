@@ -1,111 +1,167 @@
 
-import axios from 'axios'
-import { useEffect, useState } from 'react'
-
-interface Product {
-  id: number
-  name: string
-  image: string
-}
-
-interface Catalog {
-  id: number
-  name: string
-}
-
-interface ProductResponse {
-  data: Product[]
-  totalPages: number
-}
+import { useState } from 'react'
+import { useCount } from '../src/Store/Store'
 
 const Home = () => {
-  const api = 'https://test-swagger-2ph6.onrender.com/products'
-  const catalogApi = 'https://test-swagger-2ph6.onrender.com/catalogs'
+  const { count, addData, deletedData, editData } = useCount()
 
-  const [data, setdata] = useState<Product[]>([])
-  const [catalog, setcatalog] = useState<Catalog[]>([])
-  const [catalogId, setcatalogId] = useState<string>('')
-  const [datatotalpage, setdatatalpage] = useState<number>(5)
-  const [datapage, setdatapage] = useState<number>(1)
-  const [datalimit, setdatalimit] = useState<number>(5)
+  const [openAddModal, setOpenAddModal] = useState(false)
+  const [openEditModal, setOpenEditModal] = useState(false)
+  const [idx, setIdx] = useState(null)
 
-  async function getUser() {
-    try {
-      const { data } = await axios.get<ProductResponse>(api + `?page=${datapage}&limit=${datalimit}${catalogId ? `&catalogId=${catalogId}` : ''}`, {
-        headers: {
-          Authorization: 'Bearer ' + localStorage.getItem('access_token')
-        }
-      })
+  const [nameinp, setnameinp] = useState('')
+  const [ageinp, setageinp] = useState('')
+  const [emailinp, setemailinp] = useState('')
+  const [phoneinp, setphoneinp] = useState('')
+  const [cityinp, setcityinp] = useState('')
+  const [statusinp, setstatusinp] = useState('Active')
+  const [imageinp, setimageinp] = useState('')
 
-      setdata(data.data)
-      setdatatalpage(data.totalPages)
-
-      if (datapage > data.totalPages) {
-        setdatapage(data.totalPages)
-      }
-    } catch (error) {
-      console.error(error)
-    }
+  const handleEdit = (user) => {
+    setnameinp(user.name)
+    setageinp(user.age)
+    setemailinp(user.email)
+    setphoneinp(user.phone)
+    setcityinp(user.city)
+    setstatusinp(user.status)
+    setimageinp(user.image)
+    setIdx(user.id)
+    setOpenEditModal(true)
   }
 
-  async function getCatalog() {
-    try {
-      const { data } = await axios.get<Catalog[]>(catalogApi)
-      setcatalog(data)
-    } catch (error) {
-      console.error(error)
+  const handleAdd = (e) => {
+    e.preventDefault()
+
+    const newUser = {
+      id: Date.now(),
+      name: e.target.name.value,
+      age: e.target.age.value,
+      email: e.target.email.value,
+      phone: e.target.phone.value,
+      city: e.target.city.value,
+      status: e.target.status.value,
+      image: e.target.image.value
     }
+
+    addData(newUser)
+    setOpenAddModal(false)
   }
 
-  useEffect(() => {
-    getUser()
-  }, [datapage, datalimit, catalogId])
+  const handleSave = (e) => {
+    e.preventDefault()
 
-  useEffect(() => {
-    getCatalog()
-  }, [])
+    const newUser = {
+      id: idx,
+      name: e.target.name.value,
+      age: e.target.age.value,
+      email: e.target.email.value,
+      phone: e.target.phone.value,
+      city: e.target.city.value,
+      status: e.target.status.value,
+      image: e.target.image.value
+    }
+
+    editData(newUser)
+    setOpenEditModal(false)
+  }
 
   return (
-    <div className="min-h-screen p-6">
-      <div className="mx-auto max-w-6xl">
+    <div className="p-6">
 
-        <h1 className="mb-6 text-3xl font-bold text-gray-800">Products</h1>
+   <button onClick={() => setOpenAddModal(true)} className="mb-5 rounded bg-green-600 px-5 py-2 text-white">
+     Add User
+   </button>
 
-        <div className="mb-6 flex flex-wrap items-center gap-4 p-4">
-          <select value={catalogId} onChange={(e) => { setcatalogId(e.target.value); setdatapage(1) }} className="rounded-lg border p-3">
-            <option value="">All Catalogs</option>
-            {catalog.map((el) => <option key={el.id} value={el.id}>{el.name}</option>)}
-          </select>
+   <div className="overflow-x-auto">
+     <table className="w-full border border-gray-400 text-left">
+       <thead className="bg-gray-200">
+   <tr>
+     <th className="border p-3">Image</th>
+     <th className="border p-3">Name</th>
+     <th className="border p-3">Age</th>
+     <th className="border p-3">Email</th>
+     <th className="border p-3">Phone</th>
+     <th className="border p-3">City</th>
+     <th className="border p-3">Status</th>
+     <th className="border p-3">Actions</th>
+   </tr>
+       </thead>
 
-          <select value={datalimit} onChange={(e) => { setdatalimit(Number(e.target.value)); setdatapage(1) }} className="rounded-lg border p-3">
-            <option value="5">5 Products</option>
-            <option value="10">10 Products</option>
-            <option value="20">20 Products</option>
-            <option value="50">50 Products</option>
-          </select>
-        </div>
+       <tbody>
+   {count.map((e) => (
+     <tr key={e.id}>
+       <td className="border p-3">
+   <img src={e.image} alt={e.name} className="h-10 w-10 rounded-full" />
+       </td>
+       <td className="border p-3">{e.name}</td>
+       <td className="border p-3">{e.age}</td>
+       <td className="border p-3">{e.email}</td>
+       <td className="border p-3">{e.phone}</td>
+       <td className="border p-3">{e.city}</td>
+       <td className="border p-3">{e.status}</td>
+       <td className="border p-3">
+   <div className="flex gap-2">
+     <button onClick={() => handleEdit(e)} className="rounded bg-blue-500 px-3 py-1 text-white">Edit</button>
+     <button onClick={() => deletedData(e.id)} className="rounded bg-red-500 px-3 py-1 text-white">Delete</button>
+   </div>
+       </td>
+     </tr>
+   ))}
+       </tbody>
+     </table>
+   </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {data.map((el) => (
-            <div key={el.id} className="rounded-lg bg-white p-5 shadow">
-              <img src={el.image} alt={el.name} className="mb-4 h-48 w-full rounded-lg object-cover" />
-              <h2 className="mb-3 text-xl font-bold text-gray-800">{el.name}</h2>
-              <p className="text-gray-500">Product ID: {el.id}</p>
-            </div>
-          ))}
-        </div>
+   {openAddModal && (
+     <div className="fixed inset-0 flex items-center justify-center bg-black/50 p-4">
+       <form onSubmit={handleAdd} className="w-full max-w-md rounded bg-white p-5">
+   <h2 className="mb-4 text-xl font-bold">Add User</h2>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-          <button onClick={() => setdatapage(datapage - 1)} className="rounded-lg bg-white px-4 py-2 shadow">Previous</button>
+   <div className="flex flex-col gap-3">
+     <input name="name" placeholder="Name" required className="rounded border p-2" />
+     <input name="age" type="number" placeholder="Age" required className="rounded border p-2" />
+     <input name="email" type="email" placeholder="Email" required className="rounded border p-2" />
+     <input name="phone" placeholder="Phone" required className="rounded border p-2" />
+     <input name="city" placeholder="City" required className="rounded border p-2" />
+     <select name="status" className="rounded border p-2">
+       <option value="Active">Active</option>
+       <option value="Inactive">Inactive</option>
+     </select>
+     <input name="image" placeholder="Image URL" className="rounded border p-2" />
+   </div>
 
-          {Array(datatotalpage).fill(0).map((_, i) => i + 1).map((el) => (
-            <button key={el} onClick={() => setdatapage(el)} className={`rounded-lg px-4 py-2 ${datapage === el ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 shadow'}`}>{el}</button>
-          ))}
+   <div className="mt-4 flex gap-2">
+     <button type="submit" className="rounded bg-green-600 px-4 py-2 text-white">Add</button>
+     <button type="button" onClick={() => setOpenAddModal(false)} className="rounded bg-gray-400 px-4 py-2 text-white">Cancel</button>
+   </div>
+       </form>
+     </div>
+   )}
 
-          <button onClick={() => setdatapage(datapage + 1)} className="rounded-lg bg-white px-4 py-2 shadow">Next</button>
-        </div>
+   {openEditModal && (
+     <div className="fixed inset-0 flex items-center justify-center bg-black/50 p-4">
+       <form onSubmit={handleSave} className="w-full max-w-md rounded bg-white p-5">
+   <h2 className="mb-4 text-xl font-bold">Edit User</h2>
 
-      </div>
+   <div className="flex flex-col gap-3">
+     <input defaultValue={nameinp} name="name" placeholder="Name" required className="rounded border p-2" />
+     <input defaultValue={ageinp} name="age" type="number" placeholder="Age" required className="rounded border p-2" />
+     <input defaultValue={emailinp} name="email" type="email" placeholder="Email" required className="rounded border p-2" />
+     <input defaultValue={phoneinp} name="phone" placeholder="Phone" required className="rounded border p-2" />
+     <input defaultValue={cityinp} name="city" placeholder="City" required className="rounded border p-2" />
+     <select defaultValue={statusinp} name="status" className="rounded border p-2">
+       <option value="Active">Active</option>
+       <option value="Inactive">Inactive</option>
+     </select>
+     <input defaultValue={imageinp} name="image" placeholder="Image URL" className="rounded border p-2" />
+   </div>
+
+   <div className="mt-4 flex gap-2">
+     <button type="submit" className="rounded bg-blue-500 px-4 py-2 text-white">Save</button>
+     <button type="button" onClick={() => setOpenEditModal(false)} className="rounded bg-gray-400 px-4 py-2 text-white">Cancel</button>
+   </div>
+       </form>
+     </div>
+   )}
     </div>
   )
 }

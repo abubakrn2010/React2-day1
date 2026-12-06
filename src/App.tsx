@@ -5,7 +5,6 @@ import { RouterProvider } from 'react-router/dom'
 import Layout from './Layout'
 
 const Home = lazy(() => import('./Home'))
-const Login = lazy(() => import('./Login'))
 const About = lazy(() => import('./About'))
 const Product =lazy(()=> import('./Product'))
 
@@ -18,10 +17,6 @@ const App = () => {
         {
           index: true,
           element: <Home />
-        },
-        {
-          path: 'login',
-          element: <Login />
         },
         {
           path: 'About',
